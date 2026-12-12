@@ -4,6 +4,8 @@ This file governs agent-created work artifacts under `docs/agents/`; root `AGENT
 
 The `docs/postmortem/` subtree is explicitly delegated to `docs/postmortem/AGENTS.md`, which owns its separate naming and content schema. The **Doc Review Criteria** also apply whenever agent work changes product, API, architecture, or user-facing documentation.
 
+The project ontology and design-system map (by default `docs/ontology.md` and `docs/design-system.md`) are maintained project documentation. Their supporting guides also live outside `docs/agents/`; none uses artifact status prefixes or artifact headers. Reuse established equivalents and inherit the root ontology and design-system rules throughout the instruction hierarchy.
+
 ## Directory Rules
 
 Use one direct classification folder under `docs/agents/`:

@@ -47,6 +47,26 @@ check_symlink() {
     [ -f "$path" ] || fail "$path is a broken symlink"
 }
 
+check_local_links() {
+    document=$1
+    directory=${document%/*}
+    awk '
+        {
+            remaining = $0
+            while (match(remaining, /\]\([^)]*\)/)) {
+                target = substr(remaining, RSTART + 2, RLENGTH - 3)
+                remaining = substr(remaining, RSTART + RLENGTH)
+                if (target ~ /^[[:alpha:]][[:alnum:]+.-]*:/ || target ~ /^#/) continue
+                sub(/#.*/, "", target)
+                if (target != "") print target
+            }
+        }
+    ' "$document" | while IFS= read -r target
+    do
+        [ -f "$directory/$target" ] || fail "$document has a missing local link target: $target"
+    done
+}
+
 repository_files=$(
     {
         git ls-files
@@ -58,6 +78,9 @@ for path in \
     AGENTS.md \
     README.md \
     docs/AGENTS.md \
+    docs/ontology.md \
+    docs/ontology-guide.md \
+    docs/design-system-guide.md \
     docs/template-migrations.md \
     docs/postmortem/AGENTS.md \
     docs/postmortem/README.md \
@@ -138,6 +161,21 @@ grep -Fq 'The `docs/postmortem/` subtree is explicitly delegated to `docs/postmo
 grep -Fq '## 2026-07-10: Optional Postmortem Relocation' docs/template-migrations.md || fail "postmortem migration entry is missing"
 grep -Fq '## 2026-07-10: Section 11 Cleanup' docs/template-migrations.md || fail "section 11 migration entry is missing"
 grep -Fq '## 2026-08-28: Git Author Identity and Instruction Cleanup' docs/template-migrations.md || fail "git author identity migration entry is missing"
+grep -Fq '## 2026-12-12: Ontology and Design-System Guides' docs/template-migrations.md || fail "ontology and design-system migration entry is missing"
+
+for document in docs/ontology.md docs/ontology-guide.md docs/design-system-guide.md
+do
+    check_local_links "$document"
+done
+
+for guide in docs/ontology-guide.md docs/design-system-guide.md
+do
+    grep -Fq "$guide" AGENTS.md || fail "AGENTS.md must reference $guide"
+    grep -Fq "$guide" README.md || fail "README.md must document installation of $guide"
+done
+
+grep -Fq '### Design system and UI consistency' AGENTS.md || fail "AGENTS.md must define inherited design-system rules"
+grep -Fq 'Their supporting guides also live outside `docs/agents/`' docs/AGENTS.md || fail "project maps and guides must stay outside the artifact schema"
 
 grep -Fq 'A configured Git author name may be used where project documentation requires attribution.' AGENTS.md || fail "AGENTS.md must allow configured Git author names for documentation attribution"
 grep -Fq 'Before editing a target file, read the instruction chain from the project root through its directory' AGENTS.md || fail "AGENTS.md must require target-path instruction discovery"
