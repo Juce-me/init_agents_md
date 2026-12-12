@@ -4,7 +4,7 @@ Reusable starter for installing and maintaining a shared `AGENTS.md` instruction
 
 ## Purpose
 
-This project keeps a versioned base `AGENTS.md` template plus compatibility files for tools that read `CLAUDE.md` or `GEMINI.md`. It also includes lightweight workflows for agent work artifacts and postmortems so projects can keep plans, prompts, fixes, and durable lessons organized.
+This project keeps a versioned base `AGENTS.md` template plus compatibility files for tools that read `CLAUDE.md` or `GEMINI.md`. It also includes inherited ontology and design-system rules, supporting guides, and lightweight workflows for agent work artifacts and postmortems.
 
 ## Install Instructions for New Projects
 
@@ -40,7 +40,9 @@ To install, copy-paste in your vibe-coding environment:
 > Leave anything that cannot be confirmed as `TODO`.
 > Remove source-repository entries for files that were not installed, including `presets/`, `scripts/`, and optional documentation workflows.
 >
-> Build a project-specific ontology following section 1 of `AGENTS.md`. Reuse an existing equivalent or create `docs/ontology.md` after checking the destination. Derive its concepts, entry points, relationships, contracts, and tests from the target repository; do not copy a map of this template repository. Start with verified entry points and the area being worked on, state coverage and unknowns, and maintain affected entries as the project changes. Keep the ontology separate from `AGENTS.md` and status-prefixed work artifacts.
+> Fetch the reusable [ontology guide](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/ontology-guide.md) and [design-system guide](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/design-system-guide.md) into `docs/ontology-guide.md` and `docs/design-system-guide.md`. Preflight each destination and preserve existing content; show a diff and ask before replacing or merging a guide. These guides support the root rules; they do not require installing `docs/AGENTS.md` or a tool-specific skill.
+>
+> Follow root section 1 to derive the target project's ontology from local sources. Never copy this repository's map. For projects with UI, follow section 2 and the design-system guide to map the initial surface and establish its baseline with existing tooling. Ask before adding dependencies.
 >
 > Keep development and test artifacts inside the project: tests under `tests/`, disposable scratch work under `tmp/`, and command examples using repo-relative paths. Ensure `tmp/` is listed in `.gitignore` before using it.
 >
@@ -70,6 +72,8 @@ To install, copy-paste in your vibe-coding environment:
 
 Root-only instruction changes may update automatically while preserving sections 10 and 11. Before any update that moves files, replaces auxiliary instructions, changes symlinks, or cleans up preserved sections, fetch the [template migration guide](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/template-migrations.md), preflight every destination, and show the migration plus diff for approval. Legacy `postmortem/` installations remain supported and must not be moved silently.
 
+For the ontology and design-system guides, follow the [2026-12-12.1 migration](docs/template-migrations.md#2026-12-121-ontology-and-design-system-guides). Derive project maps locally; keep existing equivalent documents in place. Root rules remain effective when supporting guides have not been installed.
+
 ## Current Files
 
 - `AGENTS.md`: Versioned base agent instructions with project context in section 10.
@@ -78,13 +82,16 @@ Root-only instruction changes may update automatically while preserving sections
 - `docs/AGENTS.md`: Rules for agent work artifacts, naming, status, and source of truth.
 - `docs/CLAUDE.md`: Symlink to `docs/AGENTS.md`.
 - `docs/GEMINI.md`: Symlink to `docs/AGENTS.md`.
+- `docs/ontology-guide.md`: Reusable ontology bootstrap, entry schema, and maintenance loop.
+- `docs/design-system-guide.md`: Reusable element map, style baseline, write contracts, and verification rules for UI projects.
+- `docs/ontology.md`: Verified map of this template repository; never copy it as a target project's ontology.
 - `docs/template-migrations.md`: Collision-safe upgrade notes for structural and preserved-section changes.
 - `docs/postmortem/AGENTS.md`: Directory-specific instructions for postmortem creation and updates.
 - `docs/postmortem/CLAUDE.md`: Symlink to `docs/postmortem/AGENTS.md`.
 - `docs/postmortem/GEMINI.md`: Symlink to `docs/postmortem/AGENTS.md`.
 - `docs/postmortem/README.md`: Reusable postmortem index and template.
 - `presets/python-web-app.md`: Optional hygiene preset for Python web apps, offered (never auto-applied) at install time.
-- `scripts/validate-template.sh`: Repository structure, symlink, version, and path validator.
+- `scripts/validate-template.sh`: Repository structure, symlink, version, link, ontology heading and shell function validator.
 - `README.md`: This project guide and install checklist.
 
 ## Validation
