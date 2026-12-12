@@ -9,7 +9,7 @@ This guide is reusable. Build each project's map from that repository; never cop
 1. Look for an existing equivalent, including `docs/ontology.md`, `DOMAIN_ONTOLOGY.md`, a domain glossary, or architecture documentation. Preserve and extend the authoritative map in place. Link complementary documents instead of duplicating them; ask when competing maps make authority unclear.
 2. If none exists, inspect the destination before creating `docs/ontology.md`. Stop on unrelated content or a collision (in unattended runs, pause that part and report it as a blocker, per root section 6). Do not move existing documents to impose this default path.
 3. Start from verified entry points and the current task: application/server entry, route registry, schema/models, configuration loader, or their actual equivalents. In a documentation-only repository, start with installation instructions, instruction hierarchy, and validation scripts. Map only the areas inspected.
-4. Open with a Coverage paragraph listing mapped areas and the date each was verified. Include: "Other application areas remain unmapped." For a repository without an application, use "Other repository areas remain unmapped" and state that there is no application.
+4. Open with a Coverage paragraph listing mapped areas, verification dates and any known gaps. Claim full coverage only when evidence accounts for the entire scope.
 5. Add concise entries using the schema below. Mark unverified claims `unknown`; do not invent paths, symbols, aliases, relationships, or owners. A verification stamp means the stated evidence was checked on that date, not that every project area was audited.
 
 ## Entry schema
@@ -30,12 +30,7 @@ Link to existing contracts and decisions rather than copying them. Record propos
 
 ## Before editing
 
-1. Read the relevant entries and follow the instruction chain to the target files.
-2. Translate the user's terms through verified aliases. Search those aliases when language differs. A similar filename does not establish equivalence or responsibility.
-3. Open the linked sources and trace callers, dependencies, data flow, contracts, and tests. Verify dependency direction and ownership from evidence.
-4. Repair missing or stale entries before relying on them. Report material conflicts between the map and code and resolve the disputed claim from current evidence; ask when resolution requires a design decision.
-
-For UI work, also consult the element map and write contracts described in the design-system guide. An ontology locates a concept; the design-system map identifies how its controls must be implemented.
+Follow root section 1. If a link resolves but the source contradicts the map, correct the entry from current evidence. Ask when competing sources require a design decision. For UI concepts, follow the link to the relevant element map when available.
 
 ## After editing
 
@@ -44,7 +39,3 @@ For UI work, also consult the element map and write contracts described in the d
 - Check that every referenced path and symbol in touched entries resolves. Check relationship targets and documentation headings too; file existence alone does not prove a symbol exists or a relationship is correct.
 - Use the project's existing documentation/source checks where they cover this. Otherwise add a small stack-native `scripts/check_ontology_links.*` check for its actual map format and symbol kinds. Do not install a parser or runtime without approval. Record any semantics that still require manual source tracing.
 - Run the link/symbol check and relevant behavioral tests. Report the command and real result, including missing tooling or unchecked areas. Keep the map and implementation in the same change.
-
-## Completion check
-
-Coverage and entry dates match the inspected areas; terms, links, and symbols resolve; relationships match the implementation; undocumented ownership remains `unknown`; intended behavior stays in a separate design. The map is useful for navigation without claiming completeness.

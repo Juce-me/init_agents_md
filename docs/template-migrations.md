@@ -2,7 +2,7 @@
 
 Use this guide when a newer `Template version` requires changes beyond a root-only text update, including path moves, auxiliary instruction updates, symlink changes, or cleanup inside preserved sections 10 and 11.
 
-Apply entries newer than the local template version in date order. Before changing anything:
+Apply entries newer than the local template version in date order, then by numeric revision. A bare date precedes its same-day revisions. For example, installations at `2026-12-12` must apply `2026-12-12.1`. Before changing anything:
 
 1. Read section 10 of the local `AGENTS.md`; it records the project's actual layout and may intentionally differ from this repository.
 2. Check every source and destination. If both exist, stop and show their contents and Git history; never merge directories or choose a winner automatically.
@@ -70,13 +70,13 @@ The root navigation rules now require a separate, project-specific ontology. The
 3. Populate the ontology using the root rules, beginning with verified project entry points and the current work area. State coverage and unknowns; keep it as maintained project documentation outside the status-prefixed work artifact schema.
 4. Verify referenced paths, symbols, and relationships against the repository. No auxiliary instruction replacement, symlink change, or edit to preserved sections is required.
 
-## 2026-12-12: Ontology and Design-System Guides
+## 2026-12-12.1: Ontology and Design-System Guides
 
 The root template extends the existing ontology rules and adds design-system rules inherited by child instructions. Supporting guides describe how to derive and maintain project-specific maps, style baselines, and checks. The template repository's own ontology is an example of verified local content, not an installable map.
 
 1. Apply the root-only text update while preserving sections 10 and 11. The root rules remain effective without the guides; do not replace existing ontology or design-system documents during this update.
 2. Offer `docs/ontology-guide.md` and `docs/design-system-guide.md` as supporting files. Before copying either, inspect the destination, show the proposed additions or diffs, and obtain approval for the auxiliary-file installation. Preserve local customizations; stop on unrelated content or conflicting equivalents. Do not change symlinks or install a tool-specific skill.
 3. If `docs/AGENTS.md` is installed, show its clarification that maintained ontology/design-system docs and their guides live outside the status-prefixed artifact schema. Apply that auxiliary instruction update only after approval; do not install the artifact workflow solely for these guides.
-4. Reuse existing project maps in place. Populate missing ontology entries from current sources using the ontology guide; never copy this repository's `docs/ontology.md`. Record coverage, per-entry verification dates, and unknowns.
+4. Reuse existing project maps in place. Populate missing ontology entries from current sources following root section 1 and the ontology guide if installed. Never copy this repository's `docs/ontology.md`. Record coverage, per-entry verification dates, and unknowns.
 5. For a project with a UI, inspect existing design documentation and tooling before deriving its element map and measured baseline. Preserve existing exceptions and contrast debt with reasons. Do not introduce a dependency or change an established design contract without approval. Projects without a UI need no UI scaffolding.
-6. Run the target project's ontology checks and, where applicable, style generator, ratchet, write-contract, and element-level checks. Report actual results and unresolved coverage. Keep existing project commands and local documentation layout; no edit to preserved sections is required.
+6. Run the target project's ontology checks and the checks relevant to any UI inventory or contracts added during migration. Report actual results and unresolved coverage. Keep existing project commands and local documentation layout; no edit to preserved sections is required.

@@ -42,9 +42,7 @@ To install, copy-paste in your vibe-coding environment:
 >
 > Fetch the reusable [ontology guide](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/ontology-guide.md) and [design-system guide](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/design-system-guide.md) into `docs/ontology-guide.md` and `docs/design-system-guide.md`. Preflight each destination and preserve existing content; show a diff and ask before replacing or merging a guide. These guides support the root rules; they do not require installing `docs/AGENTS.md` or a tool-specific skill.
 >
-> Build a project-specific ontology following section 1 of `AGENTS.md` and the ontology guide. Reuse an existing equivalent or create `docs/ontology.md` after checking the destination. Derive its concepts, entry points, relationships, contracts, and tests from the target repository; do not copy this template repository's ontology. Start with verified entry points and the area being worked on, state coverage and unknowns, and maintain affected entries as the project changes. Keep the ontology separate from `AGENTS.md` and status-prefixed work artifacts.
->
-> If the target project has a UI, follow section 2 of `AGENTS.md` and the design-system guide. Reuse its existing design-system documentation or derive `docs/design-system.md` from actual components and styles. Measure a baseline, register existing exceptions, and add ratchet and element-level checks using the project's existing tooling. Document write contracts only where controls mutate data. Do not assume CSS, React, or a browser; ask before introducing dependencies. A project without a UI needs no UI map, style baseline, or browser-test scaffolding.
+> Follow root section 1 to derive the target project's ontology from local sources. Never copy this repository's map. For projects with UI, follow section 2 and the design-system guide to map the initial surface and establish its baseline with existing tooling. Ask before adding dependencies.
 >
 > Keep development and test artifacts inside the project: tests under `tests/`, disposable scratch work under `tmp/`, and command examples using repo-relative paths. Ensure `tmp/` is listed in `.gitignore` before using it.
 >
@@ -74,7 +72,7 @@ To install, copy-paste in your vibe-coding environment:
 
 Root-only instruction changes may update automatically while preserving sections 10 and 11. Before any update that moves files, replaces auxiliary instructions, changes symlinks, or cleans up preserved sections, fetch the [template migration guide](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/template-migrations.md), preflight every destination, and show the migration plus diff for approval. Legacy `postmortem/` installations remain supported and must not be moved silently.
 
-For the ontology and design-system guides, follow the [2026-12-12 migration](docs/template-migrations.md#2026-12-12-ontology-and-design-system-guides). Derive project maps locally; keep existing equivalent documents in place. Root rules remain effective when supporting guides have not been installed.
+For the ontology and design-system guides, follow the [2026-12-12.1 migration](docs/template-migrations.md#2026-12-121-ontology-and-design-system-guides). Derive project maps locally; keep existing equivalent documents in place. Root rules remain effective when supporting guides have not been installed.
 
 ## Current Files
 
@@ -93,7 +91,7 @@ For the ontology and design-system guides, follow the [2026-12-12 migration](doc
 - `docs/postmortem/GEMINI.md`: Symlink to `docs/postmortem/AGENTS.md`.
 - `docs/postmortem/README.md`: Reusable postmortem index and template.
 - `presets/python-web-app.md`: Optional hygiene preset for Python web apps, offered (never auto-applied) at install time.
-- `scripts/validate-template.sh`: Repository structure, symlink, version, and path validator.
+- `scripts/validate-template.sh`: Repository structure, symlink, version, link, ontology heading and shell function validator.
 - `README.md`: This project guide and install checklist.
 
 ## Validation

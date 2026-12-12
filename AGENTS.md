@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Template version: 2026-12-12
+Template version: 2026-12-12.1
 
 Drop-in operating instructions for coding agents. Read this file before every task.
 
@@ -41,7 +41,7 @@ These rules override later guidance in this file:
 
 ### Project ontology and navigation
 
-- Each project maintains its own ontology separately from `AGENTS.md`: a compact map of its concepts, implementation locations, and relationships, so later work starts from verified sources instead of filename guesses. Reuse an existing equivalent in the project's documentation layout; otherwise create `docs/ontology.md`. Inspect the destination first and preserve existing content. Build it from the actual repository on first use, starting with verified project entry points and the area being worked on. Open with coverage, verification dates, and explicit unmapped areas; mark unverified claims as `unknown`. This is maintained project documentation, not a status-prefixed work artifact. Use [the ontology guide](docs/ontology-guide.md) when installed; these root rules also apply without it.
+- Each project maintains its own ontology separately from `AGENTS.md`: a compact map of its concepts, implementation locations, and relationships, so later work starts from verified sources instead of filename guesses. Reuse an existing equivalent in the project's documentation layout; otherwise create `docs/ontology.md`. Inspect the destination first and preserve existing content. Build it from the actual repository on first use, starting with verified project entry points and the area being worked on. Open with coverage, verification dates, and any known gaps; mark unverified claims as `unknown`. This is maintained project documentation, not a status-prefixed work artifact. Use [the ontology guide](docs/ontology-guide.md) when installed; these root rules also apply without it.
 - For each mapped concept, record its canonical name, brief meaning, verified aliases, implementation entry points, relevant contracts and tests, and relationships using `depends on`, `produces`, or `consumes`. Use repository-relative links and symbol names as evidence; record ownership only when explicitly documented, otherwise `ownership: unknown`. Stamp each entry `Verified on YYYY-MM-DD`. Keep entries concise, link to existing documentation, and keep proposed behavior in a separate linked design.
 - Before editing, consult the ontology's relevant entries, then verify them against current sources. If an entry is missing or stale, inspect the repository and correct it. Update affected entries and links when a change adds, renames, moves, or removes a mapped concept or relationship; record the verification date for entries reviewed and check that their paths and symbols resolve before finishing.
 - Map the task's domain terms to the project's canonical names using existing documentation, symbols, schemas, and tests. Search verified aliases when terminology differs; do not invent equivalences or infer responsibility from filenames alone.
@@ -62,12 +62,11 @@ These rules override later guidance in this file:
 
 ### Design system and UI consistency
 
-- Projects with a UI maintain a design-system map separately from `AGENTS.md`, so changes reuse existing elements instead of adding variants. Reuse an existing equivalent or create `docs/design-system.md` from verified components, tokens, styles, and interactions before UI work. Use [the design-system guide](docs/design-system-guide.md) when installed; these root rules also apply without it. Detect the actual stack; projects without a UI need no UI document, baseline, or browser-test scaffolding.
-- Before UI edits, including cross-module changes affecting UI, consult the element map and relevant ontology entries. Each element kind has one canonical component, registered styling hook, and interaction language with documented variants. Reuse them. A new class or equivalent hook for an existing kind needs an approved, registered exception, because parallel variants are how UI drift starts. Do not override shared layout locally to recreate a component.
-- Measure the existing style inventory with stack-native tooling. Keep a baseline of values and offender identities, retained exceptions with reasons, and ratchet checks that reject unapproved additions or changed values. Existing debt may only shrink, so a new token, font, radius, or control hook needs a reasoned allowlist entry before implementation. Register new control hooks and variants in the element map. Do not regenerate a baseline merely to make failures pass.
-- Hover and focus use foundation tokens. Hover changes color and border without movement or layout changes, so controls stay put under the pointer; avoid hover/active transforms and `transition: all`. Interactive controls get feedback; passive elements do not. Selected states retain fill and ink with an added ring; disabled and pending states get no hover delta. Record justified retained exceptions and contrast debt explicitly.
-- Before adding a UI write path, document its source, symbol, host, call-site binding, hook, and allowed entity key in a machine-readable write contract and pin the call site in a test. A writer may mutate only its own entity key; an existing documented multi-entity contract requires explicit review before changing that boundary.
-- Update the map, affected ontology entries, baseline, and checks with the UI change. For hover or geometry changes, verify every affected control kind after transitions settle, inspect before-and-after screenshots, and assert element geometry and painted feedback. For a reported UI bug, check sibling controls of the same kind on the affected surface before declaring it fixed, since they usually share the cause.
+- For UI changes, including changes to shared dependencies that affect UI, follow verified project conventions and reuse the relevant components, variants and tokens. Consult the project's design-system map and [design-system guide](docs/design-system-guide.md) when available. These rules apply without the guide. Projects without UI need no UI scaffolding.
+- When introducing or changing components, styles or interactions, maintain the affected part of the existing map or start `docs/design-system.md` from verified sources. Record approved exceptions and reasons. Where conventions are absent, default to visible focus, stable geometry and clear state feedback.
+- For style changes, compare affected values and violation identities against a baseline measured before editing. Reject unapproved additions or changes. Pin measurement scope. Require explicit review of any scope change, including removed inputs, exclusions or newly unsupported syntax, before accepting results. Never reset a baseline to hide regressions.
+- Before adding or changing a UI data mutation, record its control, call site, writer and allowed entity keys in a machine-readable contract. Default to the bound entity. Require explicit approval for new or changed multi-entity boundaries. Test the actual binding for both allowed and out-of-scope writes.
+- Match checks to the change. For copy alone, check rendering and layout. For component reuse, verify the affected surface and component contract. For shared changes, check affected consumers and states. For geometry or interaction changes, verify settled geometry and visible feedback. For a reported bug, inspect sibling controls sharing the cause.
 
 ---
 
@@ -105,7 +104,7 @@ These rules override later guidance in this file:
 - Follow the user request and the repository-specific Git workflow in section 10. Do not commit, push, merge, delete, or rewrite history unless that action is in scope.
 - When section 10 defines a tracker and status flow, reference the work item in branches, commits, and change requests, and update its status at the mapped moments.
 - Before a commit, confirm the diff contains no local data or unrelated changes. Use a descriptive subject under 72 characters; add a body when the reason is not clear from the subject. Do not add agent attribution.
-- At the start of a new session, check the upstream [`AGENTS.md`](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/AGENTS.md) template version. If it is newer, inspect the corresponding [`template-migrations.md`](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/template-migrations.md) entries first.
+- At the start of a new session, check the upstream [`AGENTS.md`](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/AGENTS.md) template version. Compare dates first, then numeric revisions on the same date (a missing suffix means zero). If upstream is newer, inspect the corresponding [`template-migrations.md`](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/template-migrations.md) entries first.
 - Apply only a root-file text update automatically, preserving sections 10 and 11. Get approval before moving files, replacing auxiliary instructions, changing symlinks, editing preserved sections, or resolving collisions. If either version is missing or comparison is uncertain, show the proposed change instead of applying it.
 - Delegate only when independent, bounded work benefits from separate context or parallel execution. Split work by the context each part needs and avoid duplicate investigation. Keep trivial and documentation-only corrections inline. Close completed agents when supported.
 - After two failed attempts on the same issue, stop work on that issue. In interactive runs, summarize the evidence and ask for direction.
@@ -177,7 +176,7 @@ No `package.json`, `pyproject.toml`, `Cargo.toml`, or `Makefile` exists in this 
 
 ### Repo-specific constraints
 
-- Update `Template version` to the change date whenever the reusable template changes.
+- Update `Template version` to the change date whenever the reusable template changes. For additional releases on that date, append `.1`, `.2` and so on.
 - Document structural layout changes and collision-safe upgrade steps in `docs/template-migrations.md`.
 
 ### Git workflow
