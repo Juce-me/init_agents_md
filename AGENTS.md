@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Template version: 2026-09-08
+Template version: 2026-12-12
 
 Drop-in operating instructions for coding agents. Read this file before every task.
 
@@ -75,6 +75,7 @@ These rules override later guidance in this file:
 ## 4. Verification
 
 - Run the relevant tests, lint, type checks, validation scripts, or benchmarks. When behavior can be exercised automatically, add or identify a check that fails without the change and passes with it; otherwise document manual verification. Read complete failures and fix the cause, not the check.
+- Verify the completed work against the acceptance criteria. Run intermediate checks when they guide implementation or reduce risk. Use specific failures to guide corrections within the retry limit in section 6. Rerun affected checks after a correction. Skip repetitions that add no evidence.
 - For UI work, compare before-and-after screenshots and describe the visible change.
 - Never claim success from a plausible diff. Report the command run and its actual result.
 - Update affected documentation and active work artifacts when behavior, interfaces, layout, or workflow changes. Do not update unrelated docs for completeness.
@@ -97,8 +98,9 @@ These rules override later guidance in this file:
 - Before a commit, confirm the diff contains no local data or unrelated changes. Use a descriptive subject under 72 characters; add a body when the reason is not clear from the subject. Do not add agent attribution.
 - At the start of a new session, check the upstream [`AGENTS.md`](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/AGENTS.md) template version. If it is newer, inspect the corresponding [`template-migrations.md`](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/template-migrations.md) entries first.
 - Apply only a root-file text update automatically, preserving sections 10 and 11. Get approval before moving files, replacing auxiliary instructions, changing symlinks, editing preserved sections, or resolving collisions. If either version is missing or comparison is uncertain, show the proposed change instead of applying it.
-- Use subagents only when the runtime provides them and the task divides into independent, bounded work. Keep trivial and documentation-only corrections inline, and close completed agents when the runtime supports it.
-- After two failed attempts on the same issue, stop, summarize the evidence, and ask for direction.
+- Delegate only when independent, bounded work benefits from separate context or parallel execution. Split work by the context each part needs and avoid duplicate investigation. Keep trivial and documentation-only corrections inline. Close completed agents when supported.
+- After two failed attempts on the same issue, stop work on that issue. In interactive runs, summarize the evidence and ask for direction.
+- In unattended runs, use safe, authorized alternatives within the retry limit. If the limit is reached or section 8 requires user input, pause the affected work and continue independent tasks. In the final summary, report each unresolved blocker, the evidence, and the decision or action needed.
 - At session start, check whether documents marked GATE or gated (work blocked by an unmet prerequisite) are due for weekly review. Review documents with no recorded review date immediately; otherwise review on or after the recorded next review date, at the first active session. Gather current evidence about each gate, assess whether it can now be resolved, and update the document with findings, remaining blockers, the review date, and the next review date. Clear a gate only when evidence confirms its prerequisites are satisfied; request any required decision or authorization before proceeding. Set the next review to Monday of the following calendar week in the project's local timezone, not seven days after the review: a Tuesday review is next due the following Monday, and a Monday review is next due one week later.
 
 ---
@@ -128,10 +130,10 @@ When none apply, the move is mechanical: verify what you can locally, make the s
 
 ## 9. Durable learning
 
-- Add or tighten a rule in section 11 only after a user correction that is concrete, likely to recur, and not already covered. Remove stale rules when the underlying issue disappears.
+- Add or tighten a rule in section 11 only after a user correction that is concrete, likely to recur, and not already covered.
 - For significant misses or regressions, review relevant postmortems before related work. Follow the installed postmortem instructions and keep its index aligned.
 - When creating agent work artifacts, follow `docs/AGENTS.md` if installed. Keep each artifact's status, outcome, plan, and affected documentation aligned with the implementation.
-- Periodically prune rules whose removal would not change agent behavior.
+- Explain when each rule applies and why. Avoid emphatic wording and prescribe steps only when order matters for correctness. Periodically remove duplicate, obsolete, or demonstrably ineffective rules. Preserve project constraints and safeguards unless evidence supports changing them.
 
 ---
 
