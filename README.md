@@ -16,7 +16,7 @@ To install, copy-paste in your vibe-coding environment:
 >
 > Keep the `Template version:` line intact. Future agent sessions use it to check upstream automatically. Root-only instruction updates may be applied automatically; updates beyond the root file must follow the reviewed [template migration guide](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/template-migrations.md).
 >
-> If the agent runtime supports Superpowers, install or enable Superpowers for this project on first start and verify that the `using-superpowers` skill can be invoked. If Superpowers is unavailable, record that limitation in the session and proceed with `AGENTS.md` as the fallback.
+> Follow the model rule in root `AGENTS.md`. Skip this step if it excludes Superpowers for the current model. Otherwise, if the runtime supports Superpowers, install or enable Superpowers for this project on first start and verify that the `using-superpowers` skill can be invoked. If Superpowers is unavailable, record that limitation in the session and proceed with `AGENTS.md` as the fallback.
 >
 > Symlink `CLAUDE.md` and `GEMINI.md` to `AGENTS.md` so Claude Code and Gemini CLI read the same file. Use the right command for the OS:
 >
@@ -48,7 +48,7 @@ To install, copy-paste in your vibe-coding environment:
 >
 > Do not add project learnings during installation. Preserve section 11 as shipped; add a learning only after a concrete correction in the target project.
 >
-> For implementation plans and execution, use active Superpowers skills when available: `writing-plans` for plan creation, then `subagent-driven-development` when the platform supports subagents or `executing-plans` for inline execution.
+> Only when root `AGENTS.md` permits Superpowers for the current model and the skills are active, use `writing-plans` for plan creation, then `subagent-driven-development` when the platform supports subagents or `executing-plans` for inline execution.
 >
 > Copy `docs/postmortem/README.md` into the project if it does not already exist. If the project already has a postmortem index, preserve it and merge in any missing conventions:
 >

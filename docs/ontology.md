@@ -1,6 +1,6 @@
 # Template Repository Ontology
 
-Coverage: installation, inherited instructions, project maps, agent artifacts, template migrations, and template validation were verified on 2026-12-12. This repository contains documentation and POSIX-shell validation, with no application. Optional preset internals and postmortem internals remain unmapped.
+Coverage: installation, inherited instructions, project maps, agent artifacts, template migrations, and template validation were verified on 2026-12-12. Shared instructions, installation, and artifact planning were reviewed again on 2026-12-14. This repository contains documentation and POSIX-shell validation, with no application. Optional preset internals and postmortem internals remain unmapped.
 
 This map describes this repository, not a target installation. Do not copy it as another project's ontology. Follow the [ontology guide](ontology-guide.md) to derive that project's map. Root instructions and current contracts remain authoritative.
 
@@ -12,7 +12,7 @@ This map describes this repository, not a target installation. Do not copy it as
 - Contracts and tests: [root instructions](../AGENTS.md), sections `0. Non-negotiables`, `4. Verification`, `6. Git and session hygiene` (retry limit and unattended-run blockers), `8. When to ask`, and `10. Project context`; [validator](../scripts/validate-template.sh) functions `check_symlink` and `version_value`.
 - Relationships: consumes Template migrations; produces Project maps.
 - ownership: unknown.
-- Verified on 2026-12-12.
+- Verified on 2026-12-14.
 
 ## Installation
 
@@ -22,7 +22,7 @@ This map describes this repository, not a target installation. Do not copy it as
 - Contracts and tests: destination preflight and section 10 customization in the install guide; [migration preflight](template-migrations.md). The validator checks guide/rule references; no automated end-to-end installer exists.
 - Relationships: consumes Shared instructions; consumes Template migrations; produces Project maps.
 - ownership: unknown.
-- Verified on 2026-12-12.
+- Verified on 2026-12-14.
 
 ## Project maps
 
@@ -38,11 +38,11 @@ This map describes this repository, not a target installation. Do not copy it as
 
 - Meaning: status-prefixed plans and work records kept separate from current project documentation.
 - Aliases: "agent-created work artifacts" and "agent work artifacts" in [documentation instructions](AGENTS.md).
-- Entry points: [documentation instructions](AGENTS.md), sections `Directory Rules`, `File Naming`, `Required Header`, and `Source Of Truth`.
+- Entry points: [documentation instructions](AGENTS.md), sections `Plan Requirements`, `Directory Rules`, `File Naming`, `Required Header`, and `Source Of Truth`.
 - Contracts and tests: [documentation instructions](AGENTS.md), sections `Maintenance Rules` and `Doc Review Criteria`; [validator](../scripts/validate-template.sh) checks the `docs/agents/` namespace. Ontology/design-system maps and their guides are outside the artifact schema.
 - Relationships: depends on Shared instructions; consumes Template validation.
 - ownership: unknown.
-- Verified on 2026-12-12.
+- Verified on 2026-12-14.
 
 ## Template migrations
 

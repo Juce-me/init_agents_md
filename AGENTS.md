@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Template version: 2026-12-12.1
+Template version: 2026-12-14
 
 Drop-in operating instructions for coding agents. Read this file before every task.
 
@@ -13,7 +13,9 @@ ln -s AGENTS.md CLAUDE.md
 ln -s AGENTS.md GEMINI.md
 ```
 
-When Superpowers is already available, invoke `using-superpowers` before ordinary task handling and use relevant skills. Do not install tools or create persistent planning artifacts unless the user or project workflow requires them. When `docs/AGENTS.md` is installed, its `docs/agents/` locations override skill-default artifact paths such as `docs/superpowers/`.
+On Opus 5.5 or later and Sol Astra 6.3 or later, do not install, enable, or use Superpowers, even if already available. On other models, including earlier versions of these families, invoke `using-superpowers` before ordinary task handling when available and use relevant skills.
+
+Do not install tools or create persistent planning artifacts unless the user or project workflow requires them. When `docs/AGENTS.md` is installed, its `docs/agents/` locations override skill-default artifact paths such as `docs/superpowers/`.
 
 ---
 

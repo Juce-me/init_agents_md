@@ -103,7 +103,7 @@ Every plan must make the intended work unambiguous. Include:
 - Expected behavior.
 - Acceptance criteria.
 
-If Superpowers is active, create implementation plans with `writing-plans` and execute them with `subagent-driven-development` when available or `executing-plans` otherwise. This file's location and naming rules still apply unless the user explicitly chooses another path.
+If root `AGENTS.md` permits Superpowers for the current model and Superpowers is active, create implementation plans with `writing-plans` and execute them with `subagent-driven-development` when available or `executing-plans` otherwise. This file's location and naming rules still apply unless the user explicitly chooses another path.
 
 ## Source Of Truth
 
