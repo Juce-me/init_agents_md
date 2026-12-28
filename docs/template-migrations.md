@@ -80,3 +80,22 @@ The root template extends the existing ontology rules and adds design-system rul
 4. Reuse existing project maps in place. Populate missing ontology entries from current sources following root section 1 and the ontology guide if installed. Never copy this repository's `docs/ontology.md`. Record coverage, per-entry verification dates, and unknowns.
 5. For a project with a UI, inspect existing design documentation and tooling before deriving its element map and measured baseline. Preserve existing exceptions and contrast debt with reasons. Do not introduce a dependency or change an established design contract without approval. Projects without a UI need no UI scaffolding.
 6. Run the target project's ontology checks and the checks relevant to any UI inventory or contracts added during migration. Report actual results and unresolved coverage. Keep existing project commands and local documentation layout; no edit to preserved sections is required.
+
+## 2026-12-28: Postsuccess Records
+
+Section 9 of the root template now covers recording exceptional improvements and user-nominated successes as reusable patterns. The supporting workflow lives in `docs/postsuccess/`, alongside `docs/postmortem/`.
+
+1. Apply the root-only text update while preserving sections 10 and 11. Without the supporting files or an existing equivalent, agents ask where to record a success.
+2. Look for an existing equivalent, such as a wins log or pattern library. If one exists, keep it in place, offer only the missing conventions, and skip steps 3-5.
+3. Otherwise, offer `docs/postsuccess/AGENTS.md` and `docs/postsuccess/README.md`. Inspect every destination, show the proposed additions, and obtain approval before copying. Reset the copied `Postsuccess List` to its single `TODO` row; never copy the template repository's own records. Stop on unrelated content or collisions.
+4. After approval, symlink `docs/postsuccess/CLAUDE.md` and `docs/postsuccess/GEMINI.md` to the colocated `AGENTS.md`.
+5. If `docs/AGENTS.md` is installed, show the added `docs/postsuccess/` schema delegation and apply it after approval. Do not install `docs/AGENTS.md` solely for this migration.
+6. Offer to record the location in use, whether existing or new, in the section 10 layout. Do not backfill records from memory; add past successes only when the user nominates them, and mark missing evidence as `unknown`.
+
+## 2026-12-28.1: Understanding First and Delegated Runs
+
+The first rule in section 0 now requires every agent, including one directing others, to confirm the intended outcome, and the facts the work depends on, from the request and current sources before editing, delegating, or reporting success. The other section 0 rules move down by one, and section 1 is renamed `Before starting`. Section 6 now separates main-session duties from subagent duties and defines how questions, approvals, constraints, and results pass between agents. The Superpowers model rule now states that it refers to the model reading it.
+
+1. Before applying the root update, check sections 10 and 11 and child `AGENTS.md` files for existing delegation rules. Keep them, show any conflict with the new root rules, and ask which should apply.
+2. Apply the root-only text update while preserving sections 10 and 11. The root rules are effective without any auxiliary change. Search local documents for references to section 0 rule numbers or the `Before editing` heading, and show the corrections before applying them.
+3. If `docs/AGENTS.md` is installed, show the subagent sentence added to its introduction and apply it after approval. Do not install `docs/AGENTS.md` solely for this migration.

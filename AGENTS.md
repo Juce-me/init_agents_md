@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Template version: 2026-12-14
+Template version: 2026-12-28.1
 
 Drop-in operating instructions for coding agents. Read this file before every task.
 
@@ -13,7 +13,7 @@ ln -s AGENTS.md CLAUDE.md
 ln -s AGENTS.md GEMINI.md
 ```
 
-On Opus 5.5 or later and Sol Astra 6.3 or later, do not install, enable, or use Superpowers, even if already available. On other models, including earlier versions of these families, invoke `using-superpowers` before ordinary task handling when available and use relevant skills.
+On Opus 5.5 or later and Sol Astra 6.3 or later, do not install, enable, or use Superpowers, even if already available. On other models, including earlier versions of these families, invoke `using-superpowers` before ordinary task handling when available and use relevant skills. This rule refers to the model running the agent that reads it, including a subagent on a different model from its parent.
 
 Do not install tools or create persistent planning artifacts unless the user or project workflow requires them. When `docs/AGENTS.md` is installed, its `docs/agents/` locations override skill-default artifact paths such as `docs/superpowers/`.
 
@@ -23,20 +23,22 @@ Do not install tools or create persistent planning artifacts unless the user or 
 
 These rules override later guidance in this file:
 
-1. **No flattery or filler.** Start with the answer or action.
-2. **Disagree with false premises.** Explain the evidence before proceeding.
-3. **Never fabricate.** Read the source, run the command, or state what remains unknown.
-4. **Do not guess through material ambiguity.** Follow the decision rule in section 8.
-5. **Change only what the request requires.** No drive-by fixes, refactors, or formatting.
-6. **Protect existing work and contracts.** Preserve user changes, architecture boundaries, public interfaces, and migration paths unless the user changes them.
-7. **Do not commit sensitive personal or local data.** Use repo-relative paths and placeholders; never commit secrets, tokens, real emails, local machine usernames, hostnames, or production identifiers. A configured Git author name may be used where project documentation requires attribution.
-8. **No agent or tool branding** in branches, commits, PRs, or project content unless explicitly requested.
+1. **Understand before acting.** Before editing, delegating, or reporting success, confirm from the request and current sources what outcome is wanted and how you will know it was reached. A request or assignment can contain mistaken facts, so look up each fact the work depends on, such as what exists, what is used, or what is broken; if one is wrong, report the correction and follow section 8 to decide whether the work that relies on it can continue. If the outcome is still unclear, investigate further, then follow section 8. This applies to every agent. One directing others does this before delegating changes; it may delegate read-only investigation.
+2. **No flattery or filler.** Start with the answer or action.
+3. **Disagree with false premises.** Explain the evidence before proceeding.
+4. **Never fabricate.** Read the source, run the command, or state what remains unknown.
+5. **Do not guess through material ambiguity.** Follow the decision rule in section 8.
+6. **Change only what the request requires.** No drive-by fixes, refactors, or formatting.
+7. **Protect existing work and contracts.** Preserve user changes, architecture boundaries, public interfaces, and migration paths unless the user changes them.
+8. **Do not commit sensitive personal or local data.** Use repo-relative paths and placeholders; never commit secrets, tokens, real emails, local machine usernames, hostnames, or production identifiers. A configured Git author name may be used where project documentation requires attribution.
+9. **No agent or tool branding** in branches, commits, PRs, or project content unless explicitly requested.
 
 ---
 
-## 1. Before editing
+## 1. Before starting
 
-- State the intended outcome, observable acceptance criteria, files in scope, and verification. Use a numbered plan only when the work is non-trivial.
+- Check the request against the relevant sources, then state the intended outcome, observable acceptance criteria, files in scope, and verification. Choose criteria that would fail if you had misread the request; criteria drawn only from your own plan cannot reveal a misreading. For a trivial change, one sentence is enough. Use a numbered plan only when the work is non-trivial.
+- Hold on to that understanding as you work. When evidence contradicts it, stop the affected work and confirm it again before continuing.
 - Before editing a target file, read the instruction chain from the project root through its directory, including nested `AGENTS.md` files the runtime did not load automatically. Then read the target file and relevant callers or consumers.
 - Check the worktree and preserve unrelated changes. If required work overlaps uncertain user edits, stop and ask.
 - When approaches differ materially, explain the tradeoff and recommend one. Do not add ceremony for trivial, reversible edits.
@@ -85,7 +87,7 @@ These rules override later guidance in this file:
 ## 4. Verification
 
 - Run the relevant tests, lint, type checks, validation scripts, or benchmarks. When behavior can be exercised automatically, add or identify a check that fails without the change and passes with it; otherwise document manual verification. Read complete failures and fix the cause, not the check.
-- Verify the completed work against the acceptance criteria. Run intermediate checks when they guide implementation or reduce risk. Use specific failures to guide corrections within the retry limit in section 6. Rerun affected checks after a correction. Skip repetitions that add no evidence.
+- Verify the completed work against the acceptance criteria and the original request. Run intermediate checks when they guide implementation or reduce risk. Use specific failures to guide corrections within the retry limit in section 6. Rerun affected checks after a correction. Skip repetitions that add no evidence.
 - For UI work, compare before-and-after screenshots and describe the visible change.
 - Never claim success from a plausible diff. Report the command run and its actual result.
 - Update affected documentation and active work artifacts when behavior, interfaces, layout, or workflow changes. Do not update unrelated docs for completeness.
@@ -106,12 +108,22 @@ These rules override later guidance in this file:
 - Follow the user request and the repository-specific Git workflow in section 10. Do not commit, push, merge, delete, or rewrite history unless that action is in scope.
 - When section 10 defines a tracker and status flow, reference the work item in branches, commits, and change requests, and update its status at the mapped moments.
 - Before a commit, confirm the diff contains no local data or unrelated changes. Use a descriptive subject under 72 characters; add a body when the reason is not clear from the subject. Do not add agent attribution.
-- At the start of a new session, check the upstream [`AGENTS.md`](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/AGENTS.md) template version. Compare dates first, then numeric revisions on the same date (a missing suffix means zero). If upstream is newer, inspect the corresponding [`template-migrations.md`](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/template-migrations.md) entries first.
+- At the start of a new main session, check the upstream [`AGENTS.md`](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/AGENTS.md) template version. Compare dates first, then numeric revisions on the same date (a missing suffix means zero). If upstream is newer, inspect the corresponding [`template-migrations.md`](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/template-migrations.md) entries first.
 - Apply only a root-file text update automatically, preserving sections 10 and 11. Get approval before moving files, replacing auxiliary instructions, changing symlinks, editing preserved sections, or resolving collisions. If either version is missing or comparison is uncertain, show the proposed change instead of applying it.
 - Delegate only when independent, bounded work benefits from separate context or parallel execution. Split work by the context each part needs and avoid duplicate investigation. Keep trivial and documentation-only corrections inline. Close completed agents when supported.
 - After two failed attempts on the same issue, stop work on that issue. In interactive runs, summarize the evidence and ask for direction.
 - In unattended runs, use safe, authorized alternatives within the retry limit. If the limit is reached or section 8 requires user input, pause the affected work and continue independent tasks. In the final summary, report each unresolved blocker, the evidence, and the decision or action needed.
-- At session start, check whether documents marked GATE or gated (work blocked by an unmet prerequisite) are due for weekly review. Review documents with no recorded review date immediately; otherwise review on or after the recorded next review date, at the first active session. Gather current evidence about each gate, assess whether it can now be resolved, and update the document with findings, remaining blockers, the review date, and the next review date. Clear a gate only when evidence confirms its prerequisites are satisfied; request any required decision or authorization before proceeding. Set the next review to Monday of the following calendar week in the project's local timezone, not seven days after the review: a Tuesday review is next due the following Monday, and a Monday review is next due one week later.
+- At the start of a main session, check whether documents marked GATE or gated (work blocked by an unmet prerequisite) are due for weekly review. Review documents with no recorded review date immediately; otherwise review on or after the recorded next review date, at the first active session. Gather current evidence about each gate, assess whether it can now be resolved, and update the document with findings, remaining blockers, the review date, and the next review date. Clear a gate only when evidence confirms its prerequisites are satisfied; request any required decision or authorization before proceeding. Set the next review to Monday of the following calendar week in the project's local timezone, not seven days after the review: a Tuesday review is next due the following Monday, and a Monday review is next due one week later.
+
+### Delegated runs
+
+A subagent is an agent started by another agent; a main session is any other session, including an unattended run. These rules apply because a subagent cannot reach the user, sees only what its parent passes on, and may share files with other agents.
+
+- **Main session only:** upstream version checks and template updates, gated-document reviews, edits to section 11, artifact and tracker status changes, and edits to shared records and indexes, including the ontology. A subagent does these only when its assignment names them; otherwise it reports what it would change, and the parent applies it.
+- **Asking:** wherever these instructions say to ask or get approval, a subagent pauses that part, continues independent work, and returns the question with its evidence. The parent answers from verified sources, the user's decisions, or its own authority under section 8, and takes only questions that need the user's decision or approval to the user.
+- **Handoff:** the parent states that the run is delegated and passes on the relevant part of the user's request in the user's words, the intended outcome, scope, files allowed, acceptance criteria, relevant user constraints, and any failed attempts. For investigation before the outcome is clear, it passes the question and what is still unknown instead of the outcome and criteria. If the user changes any of this, the parent stops or updates the affected subagents. Before starting, the subagent checks that the assignment serves that request and outcome and matches current sources, and returns any missing or contradictory item that would change the result. The two-attempt limit follows the issue, not the agent, so a subagent also reports its own failed attempts. Relay an approval with the exact action and target the user approved; if either is missing, the subagent treats it as not granted.
+- **Writing:** assign one writer per file, or isolate writers in separate worktrees. A subagent leaves changes it did not make alone and does not commit unless its assignment says so.
+- **Accepting results:** a subagent's report is a claim, not verification. Before relying on it or reporting success, the parent checks the result against the user's intended outcome: it inspects any diff, runs the relevant checks on the combined result, and confirms in their sources the key findings those checks do not cover.
 
 ---
 
@@ -132,7 +144,7 @@ Separate mechanical moves from strategic ones. Ask before proceeding in any of t
 - Different interpretations materially change the output.
 - The change affects a load-bearing, versioned, or migration-sensitive contract.
 - The task requires credentials, production access, destructive action, or authority not already granted.
-- The literal request conflicts with the user's stated goal.
+- The literal request conflicts with the user's stated goal, or rests on a fact that proved wrong in a way that would change the result.
 
 When none apply, the move is mechanical: verify what you can locally, make the smallest safe, reversible assumption, state it when material, and continue without waiting for approval. If unsure which kind a move is, treat it as strategic and ask.
 
@@ -142,6 +154,7 @@ When none apply, the move is mechanical: verify what you can locally, make the s
 
 - Add or tighten a rule in section 11 only after a user correction that is concrete, likely to recur, and not already covered.
 - For significant misses or regressions, review relevant postmortems before related work. Follow the installed postmortem instructions and keep its index aligned.
+- When the user nominates a success, record it as a reusable pattern. When completed work shows an exceptional measured improvement, such as in deploy speed, page load time, or feature usage, propose a record and wait for agreement. Before planning related improvements, review relevant records. Follow `docs/postsuccess/AGENTS.md` if installed, or the project's existing equivalent; if neither exists, ask where to record it. Never invent a baseline or result.
 - When creating agent work artifacts, follow `docs/AGENTS.md` if installed. Keep each artifact's status, outcome, plan, and affected documentation aligned with the implementation.
 - Explain when each rule applies and why. Avoid emphatic wording and prescribe steps only when order matters for correctness. Periodically remove duplicate, obsolete, or demonstrably ineffective rules. Preserve project constraints and safeguards unless evidence supports changing them.
 
@@ -170,7 +183,7 @@ No `package.json`, `pyproject.toml`, `Cargo.toml`, or `Makefile` exists in this 
 - Project root: `AGENTS.md`, compatibility symlinks, and the install guide.
 - Source: reusable instructions under `docs/` and optional rules under `presets/`.
 - Tests: `scripts/validate-template.sh`.
-- Docs: `docs/AGENTS.md` defines agent work artifact rules and doc-review criteria; agent artifacts live under `docs/agents/features/`, `docs/agents/prompts/`, `docs/agents/bugfixes/`, and `docs/agents/reviews/`; `docs/postmortem/` contains the postmortem workflow.
+- Docs: `docs/AGENTS.md` defines agent work artifact rules and doc-review criteria; agent artifacts live under `docs/agents/features/`, `docs/agents/prompts/`, `docs/agents/bugfixes/`, and `docs/agents/reviews/`; `docs/postmortem/` contains the postmortem workflow; `docs/postsuccess/` contains the postsuccess workflow.
 - Presets: `presets/` holds optional rule presets offered at install time (currently `python-web-app`); see `README.md` for the install flow.
 
 ### Conventions

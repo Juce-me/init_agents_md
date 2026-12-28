@@ -110,6 +110,8 @@ for path in \
     docs/template-migrations.md \
     docs/postmortem/AGENTS.md \
     docs/postmortem/README.md \
+    docs/postsuccess/AGENTS.md \
+    docs/postsuccess/README.md \
     presets/python-web-app.md \
     scripts/validate-template.sh
 do
@@ -122,7 +124,9 @@ for path in \
     docs/CLAUDE.md \
     docs/GEMINI.md \
     docs/postmortem/CLAUDE.md \
-    docs/postmortem/GEMINI.md
+    docs/postmortem/GEMINI.md \
+    docs/postsuccess/CLAUDE.md \
+    docs/postsuccess/GEMINI.md
 do
     check_symlink "$path"
 done
@@ -185,12 +189,34 @@ do
 done
 
 grep -Fq 'The `docs/postmortem/` subtree is explicitly delegated to `docs/postmortem/AGENTS.md`' docs/AGENTS.md || fail "docs/AGENTS.md must explicitly delegate the postmortem subtree"
+grep -Fq 'The `docs/postsuccess/` subtree is likewise explicitly delegated to `docs/postsuccess/AGENTS.md`' docs/AGENTS.md || fail "docs/AGENTS.md must explicitly delegate the postsuccess subtree"
+grep -Fq 'Follow `docs/postsuccess/AGENTS.md` if installed' AGENTS.md || fail "AGENTS.md must reference the postsuccess workflow"
+grep -Fq 'copy `docs/postsuccess/README.md` and `docs/postsuccess/AGENTS.md` into the project' README.md || fail "README.md must document installation of the postsuccess workflow"
+grep -Fxq '## 2026-12-28: Postsuccess Records' docs/template-migrations.md || fail "postsuccess migration entry is missing"
+grep -Fxq '### Delegated runs' AGENTS.md || fail "AGENTS.md must define delegated-run rules"
+for rule in \
+    '1. **Understand before acting.** Before editing, delegating, or reporting success, confirm' \
+    'look up each fact the work depends on' \
+    'or rests on a fact that proved wrong in a way that would change the result' \
+    'the parent states that the run is delegated' \
+    'Choose criteria that would fail if you had misread the request' \
+    'A subagent does these only when its assignment names them' \
+    'takes only questions that need the user' \
+    'the subagent checks that the assignment serves that request and outcome' \
+    'if either is missing, the subagent treats it as not granted' \
+    'assign one writer per file, or isolate writers in separate worktrees' \
+    'report is a claim, not verification'
+do
+    grep -Fq -- "$rule" AGENTS.md || fail "AGENTS.md is missing understanding or delegation rule: $rule"
+done
+grep -Fq 'A subagent reports the artifact and documentation updates required here to its parent' docs/AGENTS.md || fail "docs/AGENTS.md must limit artifact updates by subagents"
+grep -Fxq '## 2026-12-28.1: Understanding First and Delegated Runs' docs/template-migrations.md || fail "understanding and delegation migration entry is missing"
 grep -Fq '## 2026-07-10: Optional Postmortem Relocation' docs/template-migrations.md || fail "postmortem migration entry is missing"
 grep -Fq '## 2026-07-10: Section 11 Cleanup' docs/template-migrations.md || fail "section 11 migration entry is missing"
 grep -Fq '## 2026-08-28: Git Author Identity and Instruction Cleanup' docs/template-migrations.md || fail "git author identity migration entry is missing"
 grep -Fxq '## 2026-12-12.1: Ontology and Design-System Guides' docs/template-migrations.md || fail "ontology and design-system migration entry is missing"
 
-for document in docs/ontology.md docs/ontology-guide.md docs/design-system-guide.md
+for document in docs/ontology.md docs/ontology-guide.md docs/design-system-guide.md docs/postsuccess/AGENTS.md docs/postsuccess/README.md
 do
     check_local_links "$document"
 done
