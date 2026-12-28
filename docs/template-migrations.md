@@ -91,3 +91,11 @@ Section 9 of the root template now covers recording exceptional improvements and
 4. After approval, symlink `docs/postsuccess/CLAUDE.md` and `docs/postsuccess/GEMINI.md` to the colocated `AGENTS.md`.
 5. If `docs/AGENTS.md` is installed, show the added `docs/postsuccess/` schema delegation and apply it after approval. Do not install `docs/AGENTS.md` solely for this migration.
 6. Offer to record the location in use, whether existing or new, in the section 10 layout. Do not backfill records from memory; add past successes only when the user nominates them, and mark missing evidence as `unknown`.
+
+## 2026-12-28.1: Understanding First and Delegated Runs
+
+The first rule in section 0 now requires every agent, including one directing others, to confirm the intended outcome, and the facts the work depends on, from the request and current sources before editing, delegating, or reporting success. The other section 0 rules move down by one, and section 1 is renamed `Before starting`. Section 6 now separates main-session duties from subagent duties and defines how questions, approvals, constraints, and results pass between agents. The Superpowers model rule now states that it refers to the model reading it.
+
+1. Before applying the root update, check sections 10 and 11 and child `AGENTS.md` files for existing delegation rules. Keep them, show any conflict with the new root rules, and ask which should apply.
+2. Apply the root-only text update while preserving sections 10 and 11. The root rules are effective without any auxiliary change. Search local documents for references to section 0 rule numbers or the `Before editing` heading, and show the corrections before applying them.
+3. If `docs/AGENTS.md` is installed, show the subagent sentence added to its introduction and apply it after approval. Do not install `docs/AGENTS.md` solely for this migration.

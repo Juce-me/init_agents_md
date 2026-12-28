@@ -2,6 +2,8 @@
 
 This file governs agent-created work artifacts under `docs/agents/`; root `AGENTS.md` remains the source of truth for agent behavior. Product documentation, API docs, architecture docs, and user-facing docs stay in their appropriate locations outside `docs/agents/`.
 
+A subagent reports the artifact and documentation updates required here to its parent unless its assignment includes them, because other parts of the same plan may still be in progress.
+
 The `docs/postmortem/` subtree is explicitly delegated to `docs/postmortem/AGENTS.md`, which owns its separate naming and content schema. The `docs/postsuccess/` subtree is likewise explicitly delegated to `docs/postsuccess/AGENTS.md`. The **Doc Review Criteria** also apply whenever agent work changes product, API, architecture, or user-facing documentation.
 
 The project ontology and design-system map (by default `docs/ontology.md` and `docs/design-system.md`) are maintained project documentation. Their supporting guides also live outside `docs/agents/`; none uses artifact status prefixes or artifact headers. Reuse established equivalents and inherit the root ontology and design-system rules throughout the instruction hierarchy.

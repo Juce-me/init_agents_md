@@ -8,8 +8,8 @@ This map describes this repository, not a target installation. Do not copy it as
 
 - Meaning: the versioned operating rules inherited by projects and directory-specific instructions.
 - Aliases: "base agent instructions" in [the install guide](../README.md); `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` identify the shared root content through compatibility symlinks.
-- Entry points: [root instructions](../AGENTS.md), sections `1. Before editing`, `2. Implementation scope`, and `3. Files and instruction hierarchy`; [documentation instructions](AGENTS.md) for the child scope.
-- Contracts and tests: [root instructions](../AGENTS.md), sections `0. Non-negotiables`, `4. Verification`, `6. Git and session hygiene` (retry limit and unattended-run blockers), `8. When to ask`, `9. Durable learning`, and `10. Project context`; [validator](../scripts/validate-template.sh) functions `check_symlink` and `version_value`.
+- Entry points: [root instructions](../AGENTS.md), sections `1. Before starting`, `2. Implementation scope`, and `3. Files and instruction hierarchy`; [documentation instructions](AGENTS.md) for the child scope.
+- Contracts and tests: [root instructions](../AGENTS.md), sections `0. Non-negotiables`, `4. Verification`, `6. Git and session hygiene` (retry limit and unattended-run blockers), `Delegated runs`, `8. When to ask`, `9. Durable learning`, and `10. Project context`; [validator](../scripts/validate-template.sh) functions `check_symlink` and `version_value`.
 - Relationships: consumes Template migrations; produces Project maps.
 - ownership: unknown.
 - Verified on 2026-12-28.
@@ -58,7 +58,7 @@ This map describes this repository, not a target installation. Do not copy it as
 
 - Meaning: collision-safe upgrade instructions for changes beyond automatic root-only updates.
 - Aliases: "template migration guide" in [the install guide](../README.md).
-- Entry points: [migration guide](template-migrations.md), sections `Template Migrations`, `2026-12-12.1: Ontology and Design-System Guides`, and `2026-12-28: Postsuccess Records`.
+- Entry points: [migration guide](template-migrations.md), sections `Template Migrations`, `2026-12-12.1: Ontology and Design-System Guides`, `2026-12-28: Postsuccess Records`, and `2026-12-28.1: Understanding First and Delegated Runs`.
 - Contracts and tests: preserve sections 10/11 and project-specific content; require approval for auxiliary-file replacements and layout changes. [Validator](../scripts/validate-template.sh) checks required migration entries.
 - Relationships: depends on Shared instructions; consumes Template validation.
 - ownership: unknown.
