@@ -2,7 +2,7 @@
 
 This file governs agent-created work artifacts under `docs/agents/`; root `AGENTS.md` remains the source of truth for agent behavior. Product documentation, API docs, architecture docs, and user-facing docs stay in their appropriate locations outside `docs/agents/`.
 
-The `docs/postmortem/` subtree is explicitly delegated to `docs/postmortem/AGENTS.md`, which owns its separate naming and content schema. The **Doc Review Criteria** also apply whenever agent work changes product, API, architecture, or user-facing documentation.
+The `docs/postmortem/` subtree is explicitly delegated to `docs/postmortem/AGENTS.md`, which owns its separate naming and content schema. The `docs/postsuccess/` subtree is likewise explicitly delegated to `docs/postsuccess/AGENTS.md`. The **Doc Review Criteria** also apply whenever agent work changes product, API, architecture, or user-facing documentation.
 
 The project ontology and design-system map (by default `docs/ontology.md` and `docs/design-system.md`) are maintained project documentation. Their supporting guides also live outside `docs/agents/`; none uses artifact status prefixes or artifact headers. Reuse established equivalents and inherit the root ontology and design-system rules throughout the instruction hierarchy.
 
@@ -45,7 +45,7 @@ When status changes, rename the file so the filename and top-level `Status:` lin
 
 ### No subfolder overrides
 
-A subfolder `AGENTS.md` under `docs/agents/` may add stricter constraints (extra required fields, additional review steps, narrower allowed scopes) but **must not** redefine the naming scheme above or move artifacts out of `docs/agents/<class>/`. Naming and location are set here so that every project using this template stays consistent. Separately delegated sibling trees such as `docs/postmortem/` are outside this artifact schema.
+A subfolder `AGENTS.md` under `docs/agents/` may add stricter constraints (extra required fields, additional review steps, narrower allowed scopes) but **must not** redefine the naming scheme above or move artifacts out of `docs/agents/<class>/`. Naming and location are set here so that every project using this template stays consistent. Separately delegated sibling trees such as `docs/postmortem/` and `docs/postsuccess/` are outside this artifact schema.
 
 ### Migration when conventions change
 
@@ -61,7 +61,7 @@ Never merge colliding directories or overwrite an existing destination automatic
 Link related context with stable references rather than free-form prose.
 
 - Cite sibling artifacts by relative path, e.g. `../bugfixes/EXECUTED-cache-stale.md`.
-- Cite postmortems with a relative path, e.g. `../../postmortem/MRT001-short-title.md` from an artifact in `docs/agents/features/`.
+- Cite postmortems with a relative path, e.g. `../../postmortem/MRT001-short-title.md` from an artifact in `docs/agents/features/`. Cite postsuccess records the same way, e.g. `../../postsuccess/WIN001-short-title.md`.
 - Cite pull requests, commits, and issues with full URLs. If the same link appears repeatedly, define it once near the top of the artifact and reuse the reference.
 - Do not invent links. If a referenced artifact does not exist yet, say so explicitly instead of fabricating a path.
 

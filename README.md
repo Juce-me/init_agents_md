@@ -4,7 +4,7 @@ Reusable starter for installing and maintaining a shared `AGENTS.md` instruction
 
 ## Purpose
 
-This project keeps a versioned base `AGENTS.md` template plus compatibility files for tools that read `CLAUDE.md` or `GEMINI.md`. It also includes inherited ontology and design-system rules, supporting guides, and lightweight workflows for agent work artifacts and postmortems.
+This project keeps a versioned base `AGENTS.md` template plus compatibility files for tools that read `CLAUDE.md` or `GEMINI.md`. It also includes inherited ontology and design-system rules, supporting guides, and lightweight workflows for agent work artifacts, postmortems, and postsuccess records.
 
 ## Install Instructions for New Projects
 
@@ -60,6 +60,14 @@ To install, copy-paste in your vibe-coding environment:
 > - Update `docs/postmortem/README.md` whenever adding or renaming a postmortem.
 > - Keep `README.md`, `AGENTS.md`, and `docs/postmortem/README.md` aligned when workflow or structure changes.
 >
+> If the project already records successes elsewhere, keep that location and its index authoritative, offer to merge in missing conventions there, record the location in the section 10 layout, and do not create `docs/postsuccess/`. Otherwise, copy `docs/postsuccess/README.md` and `docs/postsuccess/AGENTS.md` into the project if they do not already exist, then:
+>
+> - Reset the copied `Postsuccess List` to its single `TODO` row; never copy this repository's own records.
+> - Symlink `docs/postsuccess/CLAUDE.md` and `docs/postsuccess/GEMINI.md` to `docs/postsuccess/AGENTS.md`.
+> - Record successes the user nominates; propose exceptional measured improvements and wait for agreement.
+> - Name new records sequentially as `WINXXX-short-title.md` and update `docs/postsuccess/README.md`.
+> - Review relevant records before planning related improvements.
+>
 > Copy `docs/AGENTS.md` into the project if the team wants agents to keep work artifacts. Store real files under direct classification folders: `docs/agents/features/`, `docs/agents/prompts/`, `docs/agents/bugfixes/`, or `docs/agents/reviews/`. Name artifacts as `STATUS-summary.md` (or `STATUS-YYYY-MM-DD-summary.md` when the creation date carries meaning), where `STATUS` is one of `PLANNED`, `IN-PROGRESS`, `EXECUTED`, `OBSOLETE`. Set `Author` to the non-empty output of `git config user.name`; if it is unset, ask the user instead of inventing an identity. On completion, update the artifact status/outcome plus the implementation plan, `README.md`, and affected docs. Do not create empty placeholder directories.
 >
 > Symlink `docs/CLAUDE.md` and `docs/GEMINI.md` to `docs/AGENTS.md`.
@@ -73,6 +81,8 @@ To install, copy-paste in your vibe-coding environment:
 Root-only instruction changes may update automatically while preserving sections 10 and 11. Before any update that moves files, replaces auxiliary instructions, changes symlinks, or cleans up preserved sections, fetch the [template migration guide](https://raw.githubusercontent.com/Juce-me/init_agents_md/main/docs/template-migrations.md), preflight every destination, and show the migration plus diff for approval. Legacy `postmortem/` installations remain supported and must not be moved silently.
 
 For the ontology and design-system guides, follow the [2026-12-12.1 migration](docs/template-migrations.md#2026-12-121-ontology-and-design-system-guides). Derive project maps locally; keep existing equivalent documents in place. Root rules remain effective when supporting guides have not been installed.
+
+For postsuccess records, follow the [2026-12-28 migration](docs/template-migrations.md#2026-12-28-postsuccess-records).
 
 ## Current Files
 
@@ -90,6 +100,10 @@ For the ontology and design-system guides, follow the [2026-12-12.1 migration](d
 - `docs/postmortem/CLAUDE.md`: Symlink to `docs/postmortem/AGENTS.md`.
 - `docs/postmortem/GEMINI.md`: Symlink to `docs/postmortem/AGENTS.md`.
 - `docs/postmortem/README.md`: Reusable postmortem index and template.
+- `docs/postsuccess/AGENTS.md`: Directory-specific instructions for recording successes as reusable patterns.
+- `docs/postsuccess/CLAUDE.md`: Symlink to `docs/postsuccess/AGENTS.md`.
+- `docs/postsuccess/GEMINI.md`: Symlink to `docs/postsuccess/AGENTS.md`.
+- `docs/postsuccess/README.md`: Reusable postsuccess index and template.
 - `presets/python-web-app.md`: Optional hygiene preset for Python web apps, offered (never auto-applied) at install time.
 - `scripts/validate-template.sh`: Repository structure, symlink, version, link, ontology heading and shell function validator.
 - `README.md`: This project guide and install checklist.

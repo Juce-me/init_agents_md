@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Template version: 2026-12-14
+Template version: 2026-12-28
 
 Drop-in operating instructions for coding agents. Read this file before every task.
 
@@ -142,6 +142,7 @@ When none apply, the move is mechanical: verify what you can locally, make the s
 
 - Add or tighten a rule in section 11 only after a user correction that is concrete, likely to recur, and not already covered.
 - For significant misses or regressions, review relevant postmortems before related work. Follow the installed postmortem instructions and keep its index aligned.
+- When the user nominates a success, record it as a reusable pattern. When completed work shows an exceptional measured improvement, such as in deploy speed, page load time, or feature usage, propose a record and wait for agreement. Before planning related improvements, review relevant records. Follow `docs/postsuccess/AGENTS.md` if installed, or the project's existing equivalent; if neither exists, ask where to record it. Never invent a baseline or result.
 - When creating agent work artifacts, follow `docs/AGENTS.md` if installed. Keep each artifact's status, outcome, plan, and affected documentation aligned with the implementation.
 - Explain when each rule applies and why. Avoid emphatic wording and prescribe steps only when order matters for correctness. Periodically remove duplicate, obsolete, or demonstrably ineffective rules. Preserve project constraints and safeguards unless evidence supports changing them.
 
@@ -170,7 +171,7 @@ No `package.json`, `pyproject.toml`, `Cargo.toml`, or `Makefile` exists in this 
 - Project root: `AGENTS.md`, compatibility symlinks, and the install guide.
 - Source: reusable instructions under `docs/` and optional rules under `presets/`.
 - Tests: `scripts/validate-template.sh`.
-- Docs: `docs/AGENTS.md` defines agent work artifact rules and doc-review criteria; agent artifacts live under `docs/agents/features/`, `docs/agents/prompts/`, `docs/agents/bugfixes/`, and `docs/agents/reviews/`; `docs/postmortem/` contains the postmortem workflow.
+- Docs: `docs/AGENTS.md` defines agent work artifact rules and doc-review criteria; agent artifacts live under `docs/agents/features/`, `docs/agents/prompts/`, `docs/agents/bugfixes/`, and `docs/agents/reviews/`; `docs/postmortem/` contains the postmortem workflow; `docs/postsuccess/` contains the postsuccess workflow.
 - Presets: `presets/` holds optional rule presets offered at install time (currently `python-web-app`); see `README.md` for the install flow.
 
 ### Conventions

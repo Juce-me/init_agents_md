@@ -80,3 +80,14 @@ The root template extends the existing ontology rules and adds design-system rul
 4. Reuse existing project maps in place. Populate missing ontology entries from current sources following root section 1 and the ontology guide if installed. Never copy this repository's `docs/ontology.md`. Record coverage, per-entry verification dates, and unknowns.
 5. For a project with a UI, inspect existing design documentation and tooling before deriving its element map and measured baseline. Preserve existing exceptions and contrast debt with reasons. Do not introduce a dependency or change an established design contract without approval. Projects without a UI need no UI scaffolding.
 6. Run the target project's ontology checks and the checks relevant to any UI inventory or contracts added during migration. Report actual results and unresolved coverage. Keep existing project commands and local documentation layout; no edit to preserved sections is required.
+
+## 2026-12-28: Postsuccess Records
+
+Section 9 of the root template now covers recording exceptional improvements and user-nominated successes as reusable patterns. The supporting workflow lives in `docs/postsuccess/`, alongside `docs/postmortem/`.
+
+1. Apply the root-only text update while preserving sections 10 and 11. Without the supporting files or an existing equivalent, agents ask where to record a success.
+2. Look for an existing equivalent, such as a wins log or pattern library. If one exists, keep it in place, offer only the missing conventions, and skip steps 3-5.
+3. Otherwise, offer `docs/postsuccess/AGENTS.md` and `docs/postsuccess/README.md`. Inspect every destination, show the proposed additions, and obtain approval before copying. Reset the copied `Postsuccess List` to its single `TODO` row; never copy the template repository's own records. Stop on unrelated content or collisions.
+4. After approval, symlink `docs/postsuccess/CLAUDE.md` and `docs/postsuccess/GEMINI.md` to the colocated `AGENTS.md`.
+5. If `docs/AGENTS.md` is installed, show the added `docs/postsuccess/` schema delegation and apply it after approval. Do not install `docs/AGENTS.md` solely for this migration.
+6. Offer to record the location in use, whether existing or new, in the section 10 layout. Do not backfill records from memory; add past successes only when the user nominates them, and mark missing evidence as `unknown`.
